@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من محمود إلى آلاء ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: white;
+}
+
+.container {
+  width: 92%;
+  max-width: 430px;
+  text-align: center;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 28px;
+  padding: 30px 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.2);
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.heart {
+  width: 110px;
+  height: 110px;
+  margin: 35px auto;
+  background: #ff1744;
+  transform: rotate(-45deg);
+  border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 0 35px rgba(255,0,60,.7);
+  animation: beat 1s infinite;
+}
+
+.heart:before,
+.heart:after {
+  content: "";
+  width: 110px;
+  height: 110px;
+  background: #ff1744;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.heart:before {
+  top: -55px;
+  left: 0;
+}
+
+.heart:after {
+  left: 55px;
+  top: 0;
+}
+
+.heart span {
+  position: absolute;
+  z-index: 5;
+  transform: rotate(45deg);
+  font-size: 45px;
+  left: 35px;
+  top: 28px;
+}
+
+@keyframes beat {
+  50% { transform: rotate(-45deg) scale(1.12); }
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 15px;
+  outline: none;
+  font-size: 16px;
+  text-align: right;
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+button {
+  border: none;
+  padding: 14px 28px;
+  border-radius: 20px;
+  background: white;
+  color: #ff477e;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.error-text {
+  color: #ffebee;
+  background: rgba(255, 23, 68, 0.4);
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.message {
+  max-height: 55vh;
+  overflow-y: auto;
+  text-align: right;
+  background: rgba(255,255,255,.12);
+  padding: 18px;
+  border-radius: 18px;
+  line-height: 2;
+}
+
+.small-heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 4s linear forwards;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- البداية -->
+  <section id="start">
+    <h1>عندي حاجة ليكي ❤️</h1>
+    <p>بس الأول... اضغطي على القلب 🥹💗</p>
+
+    <div class="heart" onclick="startSite()">
+      <span>❤️</span>
+    </div>
+  </section>
+
+  <!-- الأسماء -->
+  <section id="names" class="hidden">
+    <h1>خلينا نبدأ 🥰</h1>
+
+    <input id="myName" value="" placeholder="اكتبي اسمي هنا (محمود)">
+    <input id="herName" value="" placeholder="اكتبي اسمك هنا (آلاء)">
+    <p id="errorMsg" class="hidden error-text">لازم تكتبي الأسمين الأول عشان تفتحي الرسالة! 🥹❤️</p>
+
+    <button onclick="showMessage()">كملي ❤️</button>
+  </section>
+
+  <!-- الرسالة -->
+  <section id="final" class="hidden">
+    <h1 id="title"></h1>
+
+    <div class="message" id="message"></div>
+
+    <p>من محمود ليكي إنتِ بس ❤️🌹</p>
+  </section>
+
+</div>
+
+<script>
+
+function startSite() {
+
+  for(let i = 0; i < 25; i++) {
+    createHeart();
+  }
+
+  setTimeout(() => {
+    document.getElementById("start").classList.add("hidden");
+    document.getElementById("names").classList.remove("hidden");
+  }, 1300);
+}
+
+function createHeart() {
+
+  const heart = document.createElement("div");
+
+  heart.className = "small-heart";
+  heart.innerHTML = ["❤️","💗","💕","💖","💞"][Math.floor(Math.random()*5)];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (15 + Math.random()*25) + "px";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 6000);
+}
+
+setInterval(() => {
+  if(!document.getElementById("final").classList.contains("hidden")) {
+    createHeart();
+  }
+}, 500);
+
+function showMessage() {
+
+  let myName = document.getElementById("myName").value.trim();
+  let herName = document.getElementById("herName").value.trim();
+  let errorMsg = document.getElementById("errorMsg");
+
+  // الشرط: لو الخانات فاضية يرفض الفتح ويظهر التنبيه
+  if (myName === "" || herName === "") {
+    errorMsg.classList.remove("hidden");
+    return;
+  }
+
+  errorMsg.classList.add("hidden");
+
+  document.getElementById("title").innerHTML =
+    "من " + myName + " إلى " + herName + " ❤️";
+
+  document.getElementById("message").innerHTML = `
+    <b>${herName} ❤️🥹</b><br><br>
+
+    مش عارف أبدأ كلامي منين، بس كل اللي عارفه إن وجودك في حياتي بقى حاجة غالية عليا جدًا 🫶🏻💗
+    إنتِ مش مجرد شخص بكلمه كل يوم، إنتِ بقيتي حد بيفرق معايا، وبستنى كلامه، وبفرح لما أشوف منك رسالة أو حتى كلمة صغيرة 🥹❤️
+    <br><br>
+
+    يمكن مش بعرف دايمًا أقولك اللي جوايا بالطريقة الصح، بس بجد أنا مقدّر كل لحظة حلوة بينا، وكل ضحكة، وكل كلام اتكلمناه، وكل ذكرى عملناها سوا 🌸💞
+    <br><br>
+
+    وحتى لو حصل بينا زعل أو اختلاف في يوم، ده عمره ما يقلل من مكانتك عندي، بالعكس، بيخليني أعرف قد إيه وجودك مهم بالنسبالي 🫂❤️
+    <br><br>
+
+    نفسي أفضل أشوفك مبسوطة، وأكون دايمًا سبب في ابتسامتك مش في زعلك 🥰✨
+    ونفضل نعمل ذكريات حلوة نفتكرها بعدين ونضحك عليها سوا 😂💗
+    <br><br>
+
+    إنتِ ليكي مكان خاص عندي، ومهما حاولت أوصفه بالكلام مش هعرف أوفيه حقه 🥹🫶🏻
+    <br><br>
+
+    ${herName}، شكرًا إنك دخلتي حياتي وخليتي فيها حاجات كتير أحلى ❤️🌷
+    أتمنى أفضل الشخص اللي تقدري تحكي له كل حاجة، وتلاقيه جنبك وقت ما تحتاجيه 🤍🫂
+    <br><br>
+
+    وربنا يخلي بينا دايمًا المحبة والضحكة والراحة، وتفضل أيامنا الجاية أحلى من اللي فاتت 💕✨
+    <br><br>
+
+    بحبك يا ${herName} ❤️‍🩹🫶🏻
+  `;
+
+  document.getElementById("names").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+
+  for(let i = 0; i < 15; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+</script>
+
+</body>
+  </html>
+  
